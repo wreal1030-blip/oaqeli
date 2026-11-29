@@ -17,7 +17,9 @@ app.post('/webhooks/paystack', express.raw({ type: '*/*' }), (req, res) => {
 });
 app.use(express.json());
 app.get('/health', (q, r) => r.send('ok'));
-app.use(express.static('public')); // put oaqeli.html here as index.html
+const fs = require('fs'), path = require('path');
+const find = () => ['index.html', 'public/index.html'].map(p => path.join(__dirname, p)).find(p => fs.existsSync(p));
+app.get('/', (q, r) => { const f = find(); f ? r.sendFile(f) : r.status(404).send('index.html not found. Files here: ' + fs.readdirSync(__dirname).join(', ')); });
 
 // 1. Top up a wallet: returns a Paystack checkout link (card, mobile money, bank)
 app.post('/api/topup', async (req, res) => {
