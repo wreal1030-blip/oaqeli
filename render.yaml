@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: oaqeli
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PAYSTACK_SECRET
+        sync: false
